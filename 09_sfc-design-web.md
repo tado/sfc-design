@@ -35,7 +35,7 @@ image: "https://i0.wp.com/raw.githubusercontent.com/tado/sfc-design/main/img/09_
 ## スライド資料
 
 <!-- スライド資料へのリンクを追加 -->
-[スライド資料: p5.soundでサウンドプログラミング](URL)
+[スライド資料: p5.soundでサウンドプログラミング](https://drive.google.com/file/d/17WhSQWjwE69j7A5cIHsbCkutKcGgTo7S/view?usp=sharing)
 
 ## 今日の内容
 
