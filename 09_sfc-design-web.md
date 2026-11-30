@@ -1,0 +1,359 @@
+---
+title: "p5.soundでサウンドプログラミング"
+date: 2026-11-30T16:30:00+09:00
+url: "/sfc-design26/09_sfc-design-web.html"
+categories: ["sfc-design26"]
+summary: "今回は、p5.js で音を扱ってみます。p5.js で音を扱うためのライブラリー「p5.sound」を使用して、サウンドファイルの再生から、音量のビジュアライズまでを順番に試していきます。 まず始めに、最終課題について紹介します。最終課題では、これまで扱ったプログラミング技術を総動員して、オリジナルの Patatap (のようなもの) を作ります。そのためには、p5.js でサ…"
+image: "https://i0.wp.com/raw.githubusercontent.com/tado/sfc-design/main/img/09_slide31.jpg"
+---
+
+![音の大きさに反応する円](https://i0.wp.com/raw.githubusercontent.com/tado/sfc-design/main/img/09_slide31.jpg?ssl=1)
+
+今回は、p5.js で音を扱ってみます。p5.js で音を扱うためのライブラリー「p5.sound」を使用して、サウンドファイルの再生から、音量のビジュアライズまでを順番に試していきます。
+
+まず始めに、最終課題について紹介します。最終課題では、これまで扱ったプログラミング技術を総動員して、オリジナルの Patatap (のようなもの) を作ります。そのためには、p5.js でサウンドファイルを再生する必要があります。
+
+次に、ライブラリーとは何かを解説した後、サウンドファイルを読み込んで、マウスのクリックで再生してみます。そして、マウスの位置で再生スピードを変えたり、ローパスフィルターをかけたりして、音をインタラクティブに操作してみましょう。最後に、再生している音の大きさを解析して、音量に反応する円を描いてみます。
+
+## 本日の課題
+
+テーマ: 「p5.soundを用いて、音を使用した表現をする」
+
+今回学んだ p5.sound を使って、音を使った作品を制作してみましょう! 再生の状態による変化、再生スピードの変化、フィルター、音量の視覚化など、本日の内容を参考にしてください。音と映像がどのように結びつくかを工夫すると、最終課題にもつながる表現になります。次回の授業の冒頭で簡単に作品をいくつか紹介します。
+
+提出方法は以下の通りです。
+
+- 完成した作品には、(かっこいい) タイトルをつける
+- 完成した作品はOpenProcessingに投稿してURLを提出
+- 必ず TAGS: [sfc261204](https://openprocessing.org/browse?q=sfc261204&time=anytime&type=tags&offset=0) を入れてください
+- 前回の[提出作品](https://openprocessing.org/browse?q=sfc261127&time=anytime&type=tags&offset=0)で良いと思った作品を1つ選んでください
+- 提出期限 12/10/2026
+
+<!-- 提出フォームのURLを追加 -->
+[課題提出フォーム](URL)
+
+## スライド資料
+
+<!-- スライド資料へのリンクを追加 -->
+[スライド資料: p5.soundでサウンドプログラミング](URL)
+
+## 今日の内容
+
+- 最終課題について
+- ライブラリー (Library) とは?
+- p5.soundライブラリー
+- サウンドファイルの追加と再生
+- 再生スピードの操作
+- フィルターをかける
+- 音量を視覚化
+- 実習
+
+## 最終課題について
+
+最終課題は、これまで扱ったプログラミング技術を総動員して、オリジナルの Patatap (のようなもの) を作ってみます! Patatap は、キーボードを押すと、音と一緒にアニメーションが現れる Web 作品です。
+
+- [Patatap](https://www.patatap.com/)
+
+![Patatap](https://raw.githubusercontent.com/tado/sfc-design/main/img/09_slide04.jpg)
+
+最終課題を制作するには、p5.js でサウンドファイルを再生する必要があります。今回は、p5.js でのサウンドの扱い方について学んでいきます!
+
+## ライブラリー (Library) とは?
+
+ライブラリー (Library) とは、汎用性の高い複数のプログラムを、再利用可能な形でひとまとまりにしたものです。p5.js では、本体の機能にない様々な追加機能を、ライブラリーとして追加することができます。
+
+- [p5.js Libraries](https://p5js.org/libraries/)
+
+![p5.jsのライブラリー](https://raw.githubusercontent.com/tado/sfc-design/main/img/09_slide07.jpg)
+
+## p5.soundライブラリー
+
+### サウンドファイルのダウンロード
+
+まずは、今回使用するサウンドファイルを以下からダウンロードしてください。
+
+- [サウンドファイル](http://bit.ly/2X5OIM2)
+
+### p5.sound
+
+p5.sound ライブラリーは、p5.js で音を扱うためのライブラリーです。サウンドファイルの再生や加工、エフェクト、音の解析などができます。
+
+- [p5.js リファレンス: p5.sound](https://p5js.org/reference/p5.sound/)
+
+![p5.soundのリファレンス](https://raw.githubusercontent.com/tado/sfc-design/main/img/09_slide10.jpg)
+
+p5.js Web Editor には、最初から p5.sound ライブラリーが含まれているので、そのまま利用できます。
+
+## サウンドファイルの追加と再生
+
+### p5.js Web Editor にサウンドファイルを追加
+
+まず始めに、サウンドファイルを読み込んで再生する簡単なサンプルを作成します。再生するためのサウンドファイルを用意して、p5.js Web Editor の Sketch Files メニューから Upload file を選択します。
+
+![Sketch FilesメニューからUpload fileを選択](https://raw.githubusercontent.com/tado/sfc-design/main/img/09_slide13.jpg)
+
+Add File ボタンを押してファイルを選択するか、サウンドファイルをドラッグ&ドロップします。
+
+![Add Fileでサウンドファイルを追加](https://raw.githubusercontent.com/tado/sfc-design/main/img/09_slide14.jpg)
+
+### OpenProcessing にサウンドファイルを追加
+
+OpenProcessing でもサウンドファイルを追加できます。まず、スケッチの設定で p5.sound を有効にします。
+
+![OpenProcessingでp5.soundを有効化](https://raw.githubusercontent.com/tado/sfc-design/main/img/09_slide15.jpg)
+
+次に、スケッチを一度セーブしてから、Files タブを選択してサウンドファイルをドラッグ&ドロップします。
+
+![OpenProcessingのFilesタブにサウンドファイルを追加](https://raw.githubusercontent.com/tado/sfc-design/main/img/09_slide16.jpg)
+
+### サウンドファイルを読み込む (async と await)
+
+サウンドファイルの読み込みには、loadSound() を使います。画像の読み込みと同様に、p5.js 2.0 以降では async と await を使って読み込みます。
+
+- setup() の前に *async* をつけると、処理の完了を「待つ」ことができる関数になります
+- loadSound() の前に *await* をつけると、サウンドファイルの読み込みが終わるまで待ってから、次の行に進みます
+
+### サウンドファイルを再生する
+
+まずはシンプルに、サウンドファイルをループ再生してみましょう。loop() を使うと、サウンドファイルをくりかえし再生します。
+
+```javascript
+let sound;
+
+async function setup() {
+  createCanvas(windowWidth, windowHeight);
+  background(0);
+  //サウンドファイルの読み込みを待つ
+  sound = await loadSound('./beat.wav');
+  //サウンドをループ再生
+  sound.loop();
+}
+```
+
+ブラウザーの制限で、画面をクリックするまで音が鳴らないことがあります。その場合は、画面を一度クリックしてみてください。
+
+### クリックで再生
+
+少しだけインタラクションを付加してみます。マウスをクリックしたら再生し、再生している間は背景の色も変化させてみましょう。mousePressed() は、マウスがクリックされたときに呼び出される関数です。また、isPlaying() でサウンドが再生中かどうかを調べることができます。
+
+- [クリックで再生](https://openprocessing.org/sketch/1402821)
+
+```javascript
+let sound;
+let bgcolor;
+
+async function setup() {
+  createCanvas(windowWidth, windowHeight);
+  bgcolor = color(0, 0, 255);
+  //サウンドファイルの読み込みを待つ
+  sound = await loadSound('./beat.wav');
+}
+
+function draw() {
+  background(bgcolor);
+  //サウンドの再生状態で背景色を変更
+  if (sound.isPlaying()) {
+    bgcolor = color(255, 0, 0);
+  } else {
+    bgcolor = color(0, 0, 255);
+  }
+}
+
+//マウスがクリックされたら再生開始
+function mousePressed() {
+  sound.play();
+}
+```
+
+## 再生スピードの操作
+
+### サウンドの再生に関する関数
+
+p5.SoundFile クラスには、サウンドの再生に関する以下のような関数があります。
+
+- play() : サウンドファイルを一度だけ再生
+- loop() : サウンドファイルをループ再生
+- jump() : サウンドファイルの指定した場所 (秒) に移動して再生
+- rate() : 再生スピードを変更
+- amp() : 再生する音量を変更
+- stop() : 再生の停止
+
+### マウスの位置で再生スピードを変更
+
+これらの関数を活用してみましょう。例えば、マウスの X 座標で再生スピードを変更してみます。map() で、マウスの X 座標 (0 〜 width) を、再生スピード (0.1 〜 2) に変換して、rate() で適用しています。変数の宣言、setup()、mousePressed() は「クリックで再生」と同じです。
+
+- [マウスでスピードを変更](https://openprocessing.org/sketch/1402824)
+
+```javascript
+let sound;
+let bgcolor;
+
+async function setup() {
+  createCanvas(windowWidth, windowHeight);
+  bgcolor = color(0, 0, 255);
+  //サウンドファイルの読み込みを待つ
+  sound = await loadSound('./beat.wav');
+}
+
+function draw() {
+  background(bgcolor);
+  //サウンドの再生状態で背景色を変更
+  if (sound.isPlaying()) {
+    bgcolor = color(255, 0, 0);
+  } else {
+    bgcolor = color(0, 0, 255);
+  }
+  //マウスのX座標から再生速度を設定
+  let speed = map(mouseX, 0, width, 0.1, 2);
+  //サウンドの再生速度を適用
+  sound.rate(speed);
+}
+
+//マウスがクリックされたら再生開始
+function mousePressed() {
+  sound.play();
+}
+```
+
+## フィルターをかける
+
+### フィルター
+
+フィルターは、音の周波数成分を操作して、特定の周波数帯のみを通過させる仕組みです。
+
+- ローパスフィルター : 低音成分のみを通過 (高音をカット)
+- ハイパスフィルター : 高音成分のみを通過 (低音をカット)
+- バンドパスフィルター : 特定の帯域のみを通過
+
+![フィルターの種類](https://raw.githubusercontent.com/tado/sfc-design/main/img/09_slide25.jpg)
+
+### ローパスフィルター
+
+マウスの位置でローパスフィルターをかけてみましょう。マウスの X 座標でフィルターの周波数 (カットオフ周波数) を、Y 座標でレゾナンスを変化させます。レゾナンスを上げると、カットオフ周波数のあたりが強調されて、クセのある音になります。
+
+- x座標 : フィルター周波数
+- y座標 : レゾナンス
+
+![レゾナンスのあるローパスフィルター](https://raw.githubusercontent.com/tado/sfc-design/main/img/09_slide26.jpg)
+
+new p5.LowPass() でローパスフィルターを作成します。サウンドファイルの直接の出力を disconnect() で止めて、connect() でフィルターにつなぎ替えることで、フィルターを通った音が聞こえるようになります。フィルターの周波数は freq()、レゾナンスは res() で設定します。
+
+- [ローパスフィルター](https://openprocessing.org/sketch/1402825)
+
+```javascript
+let sound;
+let bgcolor;
+let filter;
+
+async function setup() {
+  createCanvas(windowWidth, windowHeight);
+  bgcolor = color(0, 0, 255);
+  //サウンドファイルの読み込みを待つ
+  sound = await loadSound('./beat.wav');
+  //ローパスフィルターを新規に作成
+  filter = new p5.LowPass();
+  //サウンドファイルの直接出力を停止
+  sound.disconnect();
+  //サウンドをフィルターに接続
+  sound.connect(filter);
+}
+
+function draw() {
+  background(bgcolor);
+  //サウンドの再生状態で背景色を変更
+  if (sound.isPlaying()) {
+    bgcolor = color(255, 0, 0);
+  } else {
+    bgcolor = color(0, 0, 255);
+  }
+  //マウスのX座標でフィルターの周波数を設定
+  filter.freq(map(mouseX, 0, width, 10, 20000));
+  //マウスのY座標でフィルターのレゾナンスを設定
+  filter.res(map(mouseY, 0, height, 40, 1));
+}
+
+//マウスがクリックされたら再生開始
+function mousePressed() {
+  sound.play();
+}
+```
+
+## 音量を視覚化
+
+### p5.Amplitude
+
+p5.sound ライブラリーの p5.Amplitude クラスを使うと、再生している音の音量 (ボリューム) をリアルタイムに解析することができます。この機能を利用することで、再生している音の大きさに反応する簡単な視覚化が可能になります。
+
+音量は、そのままの値ではなく RMS ([二乗平均平方根](https://ja.wikipedia.org/wiki/%E4%BA%8C%E4%B9%97%E5%B9%B3%E5%9D%87%E5%B9%B3%E6%96%B9%E6%A0%B9)) をとったほうが、人間の感覚と一致します。getLevel() で、この RMS の値 (0 〜 1) を取得することができます。
+
+### 音量を円の直径に反映
+
+例えば、音量を円の直径に反映させて円を描いてみましょう。setup() で p5.Amplitude を作成して、setInput() で解析の入力をサウンドファイルにします。draw() では、getLevel() で取得した音量を map() で円の直径に変換しています。
+
+- [音量を円の直径に反映](https://openprocessing.org/sketch/1402828)
+
+```javascript
+let sound;
+let amp;
+
+async function setup() {
+  createCanvas(windowWidth, windowHeight);
+  //サウンドファイルの読み込みを待つ
+  sound = await loadSound('./beat.wav');
+  //新規に音量解析を作成
+  amp = new p5.Amplitude();
+  //音量解析の入力をファイルからのサウンドに
+  amp.setInput(sound);
+}
+
+function draw() {
+  background(0);
+  //サウンドが再生状態だったら
+  if (sound.isPlaying()) {
+    //音量の二乗平均平方根を求める
+    let rms = amp.getLevel();
+    //取得した音量を直径にして円を描画
+    fill(31, 127, 255);
+    noStroke();
+    let diameter = map(rms, 0, 1, 10, width);
+    circle(width / 2, height / 2, diameter);
+  }
+}
+
+//マウスがクリックされたら再生開始
+function mousePressed() {
+  sound.play();
+}
+```
+
+音の大きさに反応する円が描かれます!
+
+![音の大きさに反応する円](https://raw.githubusercontent.com/tado/sfc-design/main/img/09_slide31.jpg)
+
+## 関連リンク
+
+- [p5.js Web Editor](https://editor.p5js.org/)
+- [p5.js リファレンス](https://p5js.org/reference/)
+- [p5.js リファレンス: p5.sound](https://p5js.org/reference/p5.sound/)
+- [p5.js リファレンス: map()](https://p5js.org/reference/p5/map/)
+- [p5.js リファレンス: mousePressed()](https://p5js.org/reference/p5/mousePressed/)
+- [p5.sound.js (GitHub)](https://github.com/processing/p5.sound.js)
+- [Patatap](https://www.patatap.com/)
+- [OpenProcessing](https://www.openprocessing.org/)
+
+## 本日の課題
+
+テーマ: 「p5.soundを用いて、音を使用した表現をする」
+
+今回学んだ p5.sound を使って、音を使った作品を制作してみましょう! 再生の状態による変化、再生スピードの変化、フィルター、音量の視覚化など、本日の内容を参考にしてください。音と映像がどのように結びつくかを工夫すると、最終課題にもつながる表現になります。次回の授業の冒頭で簡単に作品をいくつか紹介します。
+
+提出方法は以下の通りです。
+
+- 完成した作品には、(かっこいい) タイトルをつける
+- 完成した作品はOpenProcessingに投稿してURLを提出
+- 必ず TAGS: [sfc261204](https://openprocessing.org/browse?q=sfc261204&time=anytime&type=tags&offset=0) を入れてください
+- 前回の[提出作品](https://openprocessing.org/browse?q=sfc261127&time=anytime&type=tags&offset=0)で良いと思った作品を1つ選んでください
+- 提出期限 12/10/2026
+
+<!-- 提出フォームのURLを追加 -->
+[課題提出フォーム](URL)
