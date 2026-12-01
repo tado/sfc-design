@@ -30,7 +30,7 @@ image: "https://i0.wp.com/raw.githubusercontent.com/tado/sfc-design/main/img/09_
 - 提出期限 12/10/2026
 
 <!-- 提出フォームのURLを追加 -->
-[課題提出フォーム](URL)
+[課題提出フォーム](https://docs.google.com/forms/d/e/1FAIpQLSeASEYAbYXbdRwEQJOmmHVifxJPcRRbKb2WxiAURuZzXigfdg/viewform?usp=publish-editor)
 
 ## スライド資料
 
@@ -356,4 +356,4 @@ function mousePressed() {
 - 提出期限 12/10/2026
 
 <!-- 提出フォームのURLを追加 -->
-[課題提出フォーム](URL)
+[課題提出フォーム](https://docs.google.com/forms/d/e/1FAIpQLSeASEYAbYXbdRwEQJOmmHVifxJPcRRbKb2WxiAURuZzXigfdg/viewform?usp=publish-editor)
