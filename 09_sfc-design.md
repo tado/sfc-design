@@ -419,6 +419,96 @@ function draw() {
 
 <!-- _class: bigtxt -->
 
+# 周波数を視覚化 (FFT)
+
+---
+
+## 周波数を視覚化 (FFT)
+
+- p5.soundライブラリーのp5.FFTクラス
+  - 音を低音から高音までの周波数の帯域に分けて、それぞれの強さを調べることができる
+  - FFT (高速フーリエ変換) : 音の波形を周波数ごとの成分に分解する計算方法
+- new p5.FFT(64) : 周波数を64の帯域に分けて解析 (帯域の数は2の累乗で指定)
+- analyze() : 各帯域の強さを 0 〜 1 の値の配列で返す
+  - 配列の最初がいちばん低い音、最後がいちばん高い音
+- 例えば、低音を内側、高音を外側にした同心円で表示してみる
+
+---
+
+## 周波数を視覚化 (FFT)
+
+- 周波数を同心円で表示 (setup())
+
+```javascript
+let mySound;
+let fft;
+
+async function setup() {
+  createCanvas(windowWidth, windowHeight);
+  // サウンドを読み込み、ループ再生を設定する
+  mySound = await loadSound('./beat.wav');
+  mySound.loop(true);
+  // 周波数を64の帯域に分けて解析する
+  fft = new p5.FFT(64);
+  mySound.connect(fft);
+}
+```
+
+---
+
+## 周波数を視覚化 (FFT)
+
+- 周波数を同心円で表示 (draw() 1/2)
+
+```javascript
+function draw() {
+  background(0);
+  // 低音を内側、高音を外側に同心円で表示する
+  if (mySound.isPlaying()) {
+    let spectrum = fft.analyze();
+    let maxRadius = min(width, height) * 0.45;
+
+    noFill();
+```
+
+---
+
+## 周波数を視覚化 (FFT)
+
+- 周波数を同心円で表示 (draw() 2/2)
+
+```javascript
+    for (let i = 0; i < spectrum.length; i++) {
+      // 低周波ほど広くなるように帯域の幅を決める
+      let innerRadius = maxRadius * sqrt(i / spectrum.length);
+      let outerRadius = maxRadius * sqrt((i + 1) / spectrum.length);
+      let position = i / (spectrum.length - 1);
+      // 各帯域の強さを円の明るさに反映する
+      let brightness = map(spectrum[i], 0, 0.1, 15, 255, true);
+      stroke(lerp(255, 31, position), lerp(40, 200, position), lerp(40, 255, position), brightness);
+      strokeWeight(outerRadius - innerRadius);
+      circle(width / 2, height / 2, innerRadius + outerRadius);
+    }
+  }
+}
+```
+
+> mousePressed() は「クリックで再生」と同じ
+
+---
+
+## 周波数を視覚化 (FFT)
+
+- 帯域の数だけ、輪を1つずつ描いている
+  - 輪の幅 : sqrt() で、どの輪も面積が同じになるようにする → 内側の低音の輪ほど幅が広い
+  - 輪の色 : lerp() で、低音の赤から高音の水色へ少しずつ変える
+  - 輪の明るさ : 帯域の強さ (0 〜 0.1) を map() で不透明度 (15 〜 255) に変換
+  - 輪の描きかた : 線の太さを輪の幅にして、輪のまん中を通る円を描く
+
+---
+
+<!-- _class: bigtxt -->
+
 # 本日の課題
 
 ---

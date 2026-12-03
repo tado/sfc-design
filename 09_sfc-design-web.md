@@ -13,7 +13,7 @@ image: "https://i0.wp.com/raw.githubusercontent.com/tado/sfc-design/main/img/09_
 
 まず始めに、最終課題について紹介します。最終課題では、これまで扱ったプログラミング技術を総動員して、オリジナルの Patatap (のようなもの) を作ります。そのためには、p5.js でサウンドファイルを再生する必要があります。
 
-次に、ライブラリーとは何かを解説した後、サウンドファイルを読み込んで、マウスのクリックで再生してみます。そして、マウスの位置で再生スピードを変えたり、ローパスフィルターをかけたりして、音をインタラクティブに操作してみましょう。最後に、再生している音の大きさを解析して、音量に反応する円を描いてみます。
+次に、ライブラリーとは何かを解説した後、サウンドファイルを読み込んで、マウスのクリックで再生してみます。そして、マウスの位置で再生スピードを変えたり、ローパスフィルターをかけたりして、音をインタラクティブに操作してみましょう。最後に、再生している音の大きさや周波数を解析して、音に反応する図形を描いてみます。
 
 ## 本日の課題
 
@@ -46,6 +46,7 @@ image: "https://i0.wp.com/raw.githubusercontent.com/tado/sfc-design/main/img/09_
 - 再生スピードの操作
 - フィルターをかける
 - 音量を視覚化
+- 周波数を視覚化 (FFT)
 - 実習
 
 ## 最終課題について
@@ -344,6 +345,76 @@ function mousePressed() {
 
 ![音の大きさに反応する円](https://raw.githubusercontent.com/tado/sfc-design/main/img/09_slide31.jpg)
 
+## 周波数を視覚化 (FFT)
+
+### p5.FFT
+
+p5.Amplitude では、再生している音全体の大きさを1つの値として取り出しました。p5.sound ライブラリーの p5.FFT クラスを使うと、音を低音から高音までの周波数ごとに分けて、それぞれの強さを調べることができます。
+
+FFT (高速フーリエ変換 : Fast Fourier Transform) は、音の波形を、どの高さ (周波数) の成分がどれくらい含まれているかに分解する計算方法です。音楽プレーヤーのスペクトラムアナライザーのような表示も、この仕組みを使っています。
+
+- new p5.FFT(64) : 周波数を64の帯域に分けて解析する。帯域の数は 16、32、64、128 のような2の累乗で指定する
+- analyze() : 各帯域の強さを 0 〜 1 の値の配列で返す。配列の最初 (spectrum[0]) がいちばん低い音、最後がいちばん高い音の帯域
+
+### 周波数を同心円で表示する
+
+周波数ごとの強さを、低音を内側、高音を外側にした同心円の輪で表示してみましょう。setup() で p5.FFT を作成して、connect() でサウンドファイルを解析に接続します。mousePressed() は「クリックで再生」と同じです。
+
+```javascript
+let mySound;
+let fft;
+
+async function setup() {
+  createCanvas(windowWidth, windowHeight);
+  // サウンドを読み込み、ループ再生を設定する
+  mySound = await loadSound('./beat.wav');
+  mySound.loop(true);
+  // 周波数を64の帯域に分けて解析する
+  fft = new p5.FFT(64);
+  mySound.connect(fft);
+}
+
+function draw() {
+  background(0);
+  // 低音を内側、高音を外側に同心円で表示する
+  if (mySound.isPlaying()) {
+    let spectrum = fft.analyze();
+    let maxRadius = min(width, height) * 0.45;
+
+    noFill();
+    for (let i = 0; i < spectrum.length; i++) {
+      // 低周波ほど広くなるように帯域の幅を決める
+      let innerRadius = maxRadius * sqrt(i / spectrum.length);
+      let outerRadius = maxRadius * sqrt((i + 1) / spectrum.length);
+      let position = i / (spectrum.length - 1);
+      // 各帯域の強さを円の明るさに反映する
+      let brightness = map(spectrum[i], 0, 0.1, 15, 255, true);
+      stroke(lerp(255, 31, position), lerp(40, 200, position), lerp(40, 255, position), brightness);
+      strokeWeight(outerRadius - innerRadius);
+      circle(width / 2, height / 2, innerRadius + outerRadius);
+    }
+  }
+}
+
+function mousePressed() {
+  // クリックで再生と停止を切り替える
+  if (mySound.isPlaying()) {
+    mySound.stop();
+  } else {
+    mySound.play();
+  }
+}
+```
+
+draw() では、analyze() で取得した64個の値を、1つずつ輪にして描いています。
+
+- 輪の幅 : sqrt() (平方根) を使って、どの輪も面積が同じになるように、内側の半径 (innerRadius) と外側の半径 (outerRadius) を決めています。そのため、内側の低音の輪ほど幅が広くなります
+- 輪の色 : position は帯域の番号を 0 〜 1 の値にしたものです。lerp() で、低音の赤から高音の水色へ少しずつ色を変えています
+- 輪の明るさ : 各帯域の強さを map() で線の不透明度 (15 〜 255) に変換しています。帯域の値は小さいことが多いので、p5.sound のリファレンスの例と同じように、0 〜 0.1 の範囲を変換しています。map() の最後の true は、変換した値を 15 〜 255 の範囲に収める指定です
+- 輪の描きかた : noFill() で塗りをなくし、strokeWeight() で線の太さを輪の幅にして、輪のまん中を通る円を描いています。circle() の直径 (innerRadius + outerRadius) は、内側と外側の半径の平均の2倍です
+
+音に合わせて、低音の赤い輪と高音の水色の輪が明るくなったり暗くなったりします。
+
 ## 関連リンク
 
 - [p5.js Web Editor](https://editor.p5js.org/)
@@ -351,6 +422,7 @@ function mousePressed() {
 - [p5.js リファレンス: p5.sound](https://p5js.org/reference/p5.sound/)
 - [p5.js リファレンス: map()](https://p5js.org/reference/p5/map/)
 - [p5.js リファレンス: mousePressed()](https://p5js.org/reference/p5/mousePressed/)
+- [p5.js リファレンス: p5.FFT](https://p5js.org/reference/p5.sound/p5.FFT/)
 - [p5.sound.js (GitHub)](https://github.com/processing/p5.sound.js)
 - [Patatap](https://www.patatap.com/)
 - [OpenProcessing](https://www.openprocessing.org/)
