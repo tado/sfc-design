@@ -82,7 +82,7 @@ section p:has(> img) {
 ## p5.soundライブラリー
 
 - とりあえず、サウンドファイルをダウンロード
-- [http://bit.ly/2X5OIM2](http://bit.ly/2X5OIM2)
+- サウンドファイル → [Link](https://drive.google.com/file/d/1vNbAWnUZxrjFW0fL8iILkyaoOduWXi9I/view?usp=sharing)
 
 ---
 
