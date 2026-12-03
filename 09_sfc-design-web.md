@@ -72,7 +72,7 @@ image: "https://i0.wp.com/raw.githubusercontent.com/tado/sfc-design/main/img/09_
 
 まずは、今回使用するサウンドファイルを以下からダウンロードしてください。
 
-- [サウンドファイル](https://drive.google.com/file/d/1vNbAWnUZxrjFW0fL8iILkyaoOduWXi9I/view?usp=sharing)
+- [サウンドファイル](https://drive.google.com/file/d/1WQxc3FEkgbchQawPFWKQWqaxLs4Q9Zhz/view?usp=sharing)
 
 ### p5.sound
 
