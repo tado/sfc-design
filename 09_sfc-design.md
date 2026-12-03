@@ -163,10 +163,10 @@ section p:has(> img) {
 let mySound;
 
 async function setup() {
-    createCanvas(800, 600);
+    createCanvas(windowWidth, windowHeight);
     mySound = await loadSound('./beat.wav');
     mySound.loop(true);
-    mySound.start();
+    mySound.play();
 }
 
 function draw() {
@@ -186,6 +186,9 @@ function draw() {
 - ブラウザーは、クリックなどの操作をするまで音を鳴らさない
   - mousePressed() の最初で await userStartAudio() → ブラウザーの音声を開始してから再生する
   - await を使うため、mousePressed() の前に async をつける
+- isPlaying() で再生中かどうかを調べる
+  - !mySound.isPlaying() → ! は「〜でない」= 再生中でない
+  - 再生中でなければ play() で再生、再生中なら stop() で停止
 
 ---
 
@@ -223,10 +226,10 @@ function draw() {
 async function mousePressed() {
   await userStartAudio();
   // クリックで再生と停止を切り替える
-  if (mySound.isPlaying()) {
-    mySound.stop();
-  } else {
+  if (!mySound.isPlaying()) {
     mySound.play();
+  } else {
+    mySound.stop();
   }
 }
 ```

@@ -116,16 +116,18 @@ OpenProcessing でもサウンドファイルを追加できます。まず、�
 
 ### サウンドファイルを再生する
 
-まずはシンプルに、サウンドファイルをループ再生してみましょう。loop(true) でくりかえし再生するように設定してから、start() で再生を始めます。
+まずはシンプルに、サウンドファイルをループ再生してみましょう。loop(true) でくりかえし再生するように設定してから、play() で再生を始めます。
+
+- [サウンドファイルを再生する](https://openprocessing.org/@tadokoro/3077060)
 
 ```javascript
 let mySound;
 
 async function setup() {
-    createCanvas(800, 600);
+    createCanvas(windowWidth, windowHeight);
     mySound = await loadSound('./beat.wav');
     mySound.loop(true);
-    mySound.start();
+    mySound.play();
 }
 
 function draw() {
@@ -137,7 +139,7 @@ function draw() {
 
 ### クリックで再生
 
-少しだけインタラクションを付加してみます。マウスをクリックするたびに再生と停止を切り替えて、再生している間は背景の色も変化させてみましょう。mousePressed() は、マウスがクリックされたときに呼び出される関数です。ブラウザーは、ユーザーがクリックなどの操作をするまで音を鳴らさないしくみになっているので、mousePressed() の最初で userStartAudio() を実行して、ブラウザーの音声を開始します。userStartAudio() の前に await をつけて、音声の開始が終わるのを待ってから次の行に進みます。await を使うため、mousePressed() の前にも async をつけています。そして、isPlaying() でサウンドが再生中かどうかを調べて、再生中なら stop() で停止し、そうでなければ play() で再生します。setup() で loop(true) を設定しているので、再生中はサウンドがくりかえし鳴り続けます。
+少しだけインタラクションを付加してみます。マウスをクリックするたびに再生と停止を切り替えて、再生している間は背景の色も変化させてみましょう。mousePressed() は、マウスがクリックされたときに呼び出される関数です。ブラウザーは、ユーザーがクリックなどの操作をするまで音を鳴らさないしくみになっているので、mousePressed() の最初で userStartAudio() を実行して、ブラウザーの音声を開始します。userStartAudio() の前に await をつけて、音声の開始が終わるのを待ってから次の行に進みます。await を使うため、mousePressed() の前にも async をつけています。そして、isPlaying() でサウンドが再生中かどうかを調べて、再生中でなければ play() で再生し、再生中なら stop() で停止します。!mySound.isPlaying() の ! は「〜でない」という意味で、「再生中でない」ことを表します。setup() で loop(true) を設定しているので、再生中はサウンドがくりかえし鳴り続けます。
 
 - [クリックで再生](https://openprocessing.org/sketch/1402821)
 
@@ -163,10 +165,10 @@ function draw() {
 async function mousePressed() {
   await userStartAudio();
   // クリックで再生と停止を切り替える
-  if (mySound.isPlaying()) {
-    mySound.stop();
-  } else {
+  if (!mySound.isPlaying()) {
     mySound.play();
+  } else {
+    mySound.stop();
   }
 }
 ```
@@ -216,10 +218,10 @@ function draw() {
 async function mousePressed() {
   await userStartAudio();
   // クリックで再生と停止を切り替える
-  if (mySound.isPlaying()) {
-    mySound.stop();
-  } else {
+  if (!mySound.isPlaying()) {
     mySound.play();
+  } else {
+    mySound.stop();
   }
 }
 ```
@@ -282,10 +284,10 @@ function draw() {
 async function mousePressed() {
   await userStartAudio();
   // クリックで再生と停止を切り替える
-  if (mySound.isPlaying()) {
-    mySound.stop();
-  } else {
+  if (!mySound.isPlaying()) {
     mySound.play();
+  } else {
+    mySound.stop();
   }
 }
 ```
@@ -337,10 +339,10 @@ function draw() {
 async function mousePressed() {
   await userStartAudio();
   // クリックで再生と停止を切り替える
-  if (mySound.isPlaying()) {
-    mySound.stop();
-  } else {
+  if (!mySound.isPlaying()) {
     mySound.play();
+  } else {
+    mySound.stop();
   }
 }
 ```
@@ -403,10 +405,10 @@ function draw() {
 async function mousePressed() {
   await userStartAudio();
   // クリックで再生と停止を切り替える
-  if (mySound.isPlaying()) {
-    mySound.stop();
-  } else {
+  if (!mySound.isPlaying()) {
     mySound.play();
+  } else {
+    mySound.stop();
   }
 }
 ```
