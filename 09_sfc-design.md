@@ -183,6 +183,9 @@ function draw() {
 - 少しだけインタラクションを付加してみる
   - マウスをクリックするたびに、再生と停止を切り替える
   - 再生している間は、背景の色も変化させてみる
+- ブラウザーは、クリックなどの操作をするまで音を鳴らさない
+  - mousePressed() の最初で await userStartAudio() → ブラウザーの音声を開始してから再生する
+  - await を使うため、mousePressed() の前に async をつける
 
 ---
 
@@ -217,7 +220,8 @@ function draw() {
   }
 }
 
-function mousePressed() {
+async function mousePressed() {
+  await userStartAudio();
   // クリックで再生と停止を切り替える
   if (mySound.isPlaying()) {
     mySound.stop();

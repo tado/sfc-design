@@ -137,7 +137,7 @@ function draw() {
 
 ### クリックで再生
 
-少しだけインタラクションを付加してみます。マウスをクリックするたびに再生と停止を切り替えて、再生している間は背景の色も変化させてみましょう。mousePressed() は、マウスがクリックされたときに呼び出される関数です。isPlaying() でサウンドが再生中かどうかを調べて、再生中なら stop() で停止し、そうでなければ play() で再生します。setup() で loop(true) を設定しているので、再生中はサウンドがくりかえし鳴り続けます。
+少しだけインタラクションを付加してみます。マウスをクリックするたびに再生と停止を切り替えて、再生している間は背景の色も変化させてみましょう。mousePressed() は、マウスがクリックされたときに呼び出される関数です。ブラウザーは、ユーザーがクリックなどの操作をするまで音を鳴らさないしくみになっているので、mousePressed() の最初で userStartAudio() を実行して、ブラウザーの音声を開始します。userStartAudio() の前に await をつけて、音声の開始が終わるのを待ってから次の行に進みます。await を使うため、mousePressed() の前にも async をつけています。そして、isPlaying() でサウンドが再生中かどうかを調べて、再生中なら stop() で停止し、そうでなければ play() で再生します。setup() で loop(true) を設定しているので、再生中はサウンドがくりかえし鳴り続けます。
 
 - [クリックで再生](https://openprocessing.org/sketch/1402821)
 
@@ -160,7 +160,8 @@ function draw() {
   }
 }
 
-function mousePressed() {
+async function mousePressed() {
+  await userStartAudio();
   // クリックで再生と停止を切り替える
   if (mySound.isPlaying()) {
     mySound.stop();
@@ -212,7 +213,8 @@ function draw() {
   mySound.rate(speed);
 }
 
-function mousePressed() {
+async function mousePressed() {
+  await userStartAudio();
   // クリックで再生と停止を切り替える
   if (mySound.isPlaying()) {
     mySound.stop();
@@ -277,7 +279,8 @@ function draw() {
   filter.res(map(mouseY, 0, height, 40, 1));
 }
 
-function mousePressed() {
+async function mousePressed() {
+  await userStartAudio();
   // クリックで再生と停止を切り替える
   if (mySound.isPlaying()) {
     mySound.stop();
@@ -331,7 +334,8 @@ function draw() {
   }
 }
 
-function mousePressed() {
+async function mousePressed() {
+  await userStartAudio();
   // クリックで再生と停止を切り替える
   if (mySound.isPlaying()) {
     mySound.stop();
@@ -396,7 +400,8 @@ function draw() {
   }
 }
 
-function mousePressed() {
+async function mousePressed() {
+  await userStartAudio();
   // クリックで再生と停止を切り替える
   if (mySound.isPlaying()) {
     mySound.stop();
@@ -424,6 +429,7 @@ draw() では、analyze() で取得した64個の値を、1つずつ輪にして
 - [p5.js リファレンス: p5.sound](https://p5js.org/reference/p5.sound/)
 - [p5.js リファレンス: map()](https://p5js.org/reference/p5/map/)
 - [p5.js リファレンス: mousePressed()](https://p5js.org/reference/p5/mousePressed/)
+- [p5.js リファレンス: userStartAudio()](https://p5js.org/reference/p5/userStartAudio/)
 - [p5.js リファレンス: p5.FFT](https://p5js.org/reference/p5.sound/p5.FFT/)
 - [p5.sound.js (GitHub)](https://github.com/processing/p5.sound.js)
 - [Patatap](https://www.patatap.com/)
