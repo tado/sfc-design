@@ -160,15 +160,17 @@ section p:has(> img) {
 - サウンドファイルの再生
 
 ```javascript
-let sound;
+let mySound;
 
 async function setup() {
-  createCanvas(windowWidth, windowHeight);
-  background(0);
-  //サウンドファイルの読み込みを待つ
-  sound = await loadSound('./beat.wav');
-  //サウンドをループ再生
-  sound.loop();
+    createCanvas(800, 600);
+    mySound = await loadSound('./beat.wav');
+    mySound.loop(true);
+    mySound.start();
+}
+
+function draw() {
+    background(220);
 }
 ```
 
@@ -179,7 +181,7 @@ async function setup() {
 ## サウンドファイルの追加と再生
 
 - 少しだけインタラクションを付加してみる
-  - マウスをクリックしたら再生
+  - マウスをクリックするたびに、再生と停止を切り替える
   - 再生している間は、背景の色も変化させてみる
 
 ---
@@ -189,14 +191,13 @@ async function setup() {
 - クリックで再生 → [Link](https://openprocessing.org/sketch/1402821)
 
 ```javascript
-let sound;
-let bgcolor;
+let mySound;
 
 async function setup() {
   createCanvas(windowWidth, windowHeight);
-  bgcolor = color(0, 0, 255);
-  //サウンドファイルの読み込みを待つ
-  sound = await loadSound('./beat.wav');
+  // サウンドを読み込み、ループ再生を設定する
+  mySound = await loadSound('./beat.wav');
+  mySound.loop(true);
 }
 ```
 
@@ -208,18 +209,21 @@ async function setup() {
 
 ```javascript
 function draw() {
-  background(bgcolor);
-  //サウンドの再生状態で背景色を変更
-  if (sound.isPlaying()) {
-    bgcolor = color(255, 0, 0);
+  // 再生中は赤、それ以外は青を表示する
+  if (mySound.isPlaying()) {
+    background(255, 0, 0);
   } else {
-    bgcolor = color(0, 0, 255);
+    background(0, 0, 255);
   }
 }
 
-//マウスがクリックされたら再生開始
 function mousePressed() {
-  sound.play();
+  // クリックで再生と停止を切り替える
+  if (mySound.isPlaying()) {
+    mySound.stop();
+  } else {
+    mySound.play();
+  }
 }
 ```
 
@@ -251,17 +255,16 @@ function mousePressed() {
 
 ```javascript
 function draw() {
-  background(bgcolor);
-  //サウンドの再生状態で背景色を変更
-  if (sound.isPlaying()) {
-    bgcolor = color(255, 0, 0);
+  // 再生中は赤、それ以外は青を表示する
+  if (mySound.isPlaying()) {
+    background(255, 0, 0);
   } else {
-    bgcolor = color(0, 0, 255);
+    background(0, 0, 255);
   }
   //マウスのX座標から再生速度を設定
   let speed = map(mouseX, 0, width, 0.1, 2);
   //サウンドの再生速度を適用
-  sound.rate(speed);
+  mySound.rate(speed);
 }
 ```
 
@@ -301,21 +304,20 @@ function draw() {
 - ローパスフィルター (setup()) → [Link](https://openprocessing.org/sketch/1402825)
 
 ```javascript
-let sound;
-let bgcolor;
+let mySound;
 let filter;
 
 async function setup() {
   createCanvas(windowWidth, windowHeight);
-  bgcolor = color(0, 0, 255);
-  //サウンドファイルの読み込みを待つ
-  sound = await loadSound('./beat.wav');
+  // サウンドを読み込み、ループ再生を設定する
+  mySound = await loadSound('./beat.wav');
+  mySound.loop(true);
   //ローパスフィルターを新規に作成
   filter = new p5.LowPass();
   //サウンドファイルの直接出力を停止
-  sound.disconnect();
+  mySound.disconnect();
   //サウンドをフィルターに接続
-  sound.connect(filter);
+  mySound.connect(filter);
 }
 ```
 
@@ -323,28 +325,24 @@ async function setup() {
 
 ## フィルターをかける
 
-- ローパスフィルター (draw(), mousePressed())
+- ローパスフィルター (draw())
 
 ```javascript
 function draw() {
-  background(bgcolor);
-  //サウンドの再生状態で背景色を変更
-  if (sound.isPlaying()) {
-    bgcolor = color(255, 0, 0);
+  // 再生中は赤、それ以外は青を表示する
+  if (mySound.isPlaying()) {
+    background(255, 0, 0);
   } else {
-    bgcolor = color(0, 0, 255);
+    background(0, 0, 255);
   }
   //マウスのX座標でフィルターの周波数を設定
   filter.freq(map(mouseX, 0, width, 10, 20000));
   //マウスのY座標でフィルターのレゾナンスを設定
   filter.res(map(mouseY, 0, height, 40, 1));
 }
-
-//マウスがクリックされたら再生開始
-function mousePressed() {
-  sound.play();
-}
 ```
+
+> mousePressed() は「クリックで再生」と同じ
 
 ---
 
@@ -369,17 +367,18 @@ function mousePressed() {
 - 音量を円の直径に反映 (setup()) → [Link](https://openprocessing.org/sketch/1402828)
 
 ```javascript
-let sound;
+let mySound;
 let amp;
 
 async function setup() {
   createCanvas(windowWidth, windowHeight);
-  //サウンドファイルの読み込みを待つ
-  sound = await loadSound('./beat.wav');
+  // サウンドを読み込み、ループ再生を設定する
+  mySound = await loadSound('./beat.wav');
+  mySound.loop(true);
   //新規に音量解析を作成
   amp = new p5.Amplitude();
-  //音量解析の入力をファイルからのサウンドに
-  amp.setInput(sound);
+  // サウンドを音量解析に接続する
+  mySound.connect(amp);
 }
 ```
 
@@ -387,13 +386,14 @@ async function setup() {
 
 ## 音量を視覚化
 
-- 音量を円の直径に反映 (draw(), mousePressed())
+- 音量を円の直径に反映 (draw())
 
 ```javascript
 function draw() {
   background(0);
-  //サウンドが再生状態だったら
-  if (sound.isPlaying()) {
+  // 再生中は音量に応じた円を表示する
+  if (mySound.isPlaying()) {
+    //サウンドが再生状態だったら
     //音量の二乗平均平方根を求める
     let rms = amp.getLevel();
     //取得した音量を直径にして円を描画
@@ -403,12 +403,9 @@ function draw() {
     circle(width / 2, height / 2, diameter);
   }
 }
-
-//マウスがクリックされたら再生開始
-function mousePressed() {
-  sound.play();
-}
 ```
+
+> mousePressed() は「クリックで再生」と同じ
 
 ---
 

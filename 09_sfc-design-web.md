@@ -115,18 +115,20 @@ OpenProcessing でもサウンドファイルを追加できます。まず、�
 
 ### サウンドファイルを再生する
 
-まずはシンプルに、サウンドファイルをループ再生してみましょう。loop() を使うと、サウンドファイルをくりかえし再生します。
+まずはシンプルに、サウンドファイルをループ再生してみましょう。loop(true) でくりかえし再生するように設定してから、start() で再生を始めます。
 
 ```javascript
-let sound;
+let mySound;
 
 async function setup() {
-  createCanvas(windowWidth, windowHeight);
-  background(0);
-  //サウンドファイルの読み込みを待つ
-  sound = await loadSound('./beat.wav');
-  //サウンドをループ再生
-  sound.loop();
+    createCanvas(800, 600);
+    mySound = await loadSound('./beat.wav');
+    mySound.loop(true);
+    mySound.start();
+}
+
+function draw() {
+    background(220);
 }
 ```
 
@@ -134,34 +136,36 @@ async function setup() {
 
 ### クリックで再生
 
-少しだけインタラクションを付加してみます。マウスをクリックしたら再生し、再生している間は背景の色も変化させてみましょう。mousePressed() は、マウスがクリックされたときに呼び出される関数です。また、isPlaying() でサウンドが再生中かどうかを調べることができます。
+少しだけインタラクションを付加してみます。マウスをクリックするたびに再生と停止を切り替えて、再生している間は背景の色も変化させてみましょう。mousePressed() は、マウスがクリックされたときに呼び出される関数です。isPlaying() でサウンドが再生中かどうかを調べて、再生中なら stop() で停止し、そうでなければ play() で再生します。setup() で loop(true) を設定しているので、再生中はサウンドがくりかえし鳴り続けます。
 
 - [クリックで再生](https://openprocessing.org/sketch/1402821)
 
 ```javascript
-let sound;
-let bgcolor;
+let mySound;
 
 async function setup() {
   createCanvas(windowWidth, windowHeight);
-  bgcolor = color(0, 0, 255);
-  //サウンドファイルの読み込みを待つ
-  sound = await loadSound('./beat.wav');
+  // サウンドを読み込み、ループ再生を設定する
+  mySound = await loadSound('./beat.wav');
+  mySound.loop(true);
 }
 
 function draw() {
-  background(bgcolor);
-  //サウンドの再生状態で背景色を変更
-  if (sound.isPlaying()) {
-    bgcolor = color(255, 0, 0);
+  // 再生中は赤、それ以外は青を表示する
+  if (mySound.isPlaying()) {
+    background(255, 0, 0);
   } else {
-    bgcolor = color(0, 0, 255);
+    background(0, 0, 255);
   }
 }
 
-//マウスがクリックされたら再生開始
 function mousePressed() {
-  sound.play();
+  // クリックで再生と停止を切り替える
+  if (mySound.isPlaying()) {
+    mySound.stop();
+  } else {
+    mySound.play();
+  }
 }
 ```
 
@@ -185,33 +189,35 @@ p5.SoundFile クラスには、サウンドの再生に関する以下のよう�
 - [マウスでスピードを変更](https://openprocessing.org/sketch/1402824)
 
 ```javascript
-let sound;
-let bgcolor;
+let mySound;
 
 async function setup() {
   createCanvas(windowWidth, windowHeight);
-  bgcolor = color(0, 0, 255);
-  //サウンドファイルの読み込みを待つ
-  sound = await loadSound('./beat.wav');
+  // サウンドを読み込み、ループ再生を設定する
+  mySound = await loadSound('./beat.wav');
+  mySound.loop(true);
 }
 
 function draw() {
-  background(bgcolor);
-  //サウンドの再生状態で背景色を変更
-  if (sound.isPlaying()) {
-    bgcolor = color(255, 0, 0);
+  // 再生中は赤、それ以外は青を表示する
+  if (mySound.isPlaying()) {
+    background(255, 0, 0);
   } else {
-    bgcolor = color(0, 0, 255);
+    background(0, 0, 255);
   }
   //マウスのX座標から再生速度を設定
   let speed = map(mouseX, 0, width, 0.1, 2);
   //サウンドの再生速度を適用
-  sound.rate(speed);
+  mySound.rate(speed);
 }
 
-//マウスがクリックされたら再生開始
 function mousePressed() {
-  sound.play();
+  // クリックで再生と停止を切り替える
+  if (mySound.isPlaying()) {
+    mySound.stop();
+  } else {
+    mySound.play();
+  }
 }
 ```
 
@@ -241,30 +247,28 @@ new p5.LowPass() でローパスフィルターを作成します。サウンド
 - [ローパスフィルター](https://openprocessing.org/sketch/1402825)
 
 ```javascript
-let sound;
-let bgcolor;
+let mySound;
 let filter;
 
 async function setup() {
   createCanvas(windowWidth, windowHeight);
-  bgcolor = color(0, 0, 255);
-  //サウンドファイルの読み込みを待つ
-  sound = await loadSound('./beat.wav');
+  // サウンドを読み込み、ループ再生を設定する
+  mySound = await loadSound('./beat.wav');
+  mySound.loop(true);
   //ローパスフィルターを新規に作成
   filter = new p5.LowPass();
   //サウンドファイルの直接出力を停止
-  sound.disconnect();
+  mySound.disconnect();
   //サウンドをフィルターに接続
-  sound.connect(filter);
+  mySound.connect(filter);
 }
 
 function draw() {
-  background(bgcolor);
-  //サウンドの再生状態で背景色を変更
-  if (sound.isPlaying()) {
-    bgcolor = color(255, 0, 0);
+  // 再生中は赤、それ以外は青を表示する
+  if (mySound.isPlaying()) {
+    background(255, 0, 0);
   } else {
-    bgcolor = color(0, 0, 255);
+    background(0, 0, 255);
   }
   //マウスのX座標でフィルターの周波数を設定
   filter.freq(map(mouseX, 0, width, 10, 20000));
@@ -272,9 +276,13 @@ function draw() {
   filter.res(map(mouseY, 0, height, 40, 1));
 }
 
-//マウスがクリックされたら再生開始
 function mousePressed() {
-  sound.play();
+  // クリックで再生と停止を切り替える
+  if (mySound.isPlaying()) {
+    mySound.stop();
+  } else {
+    mySound.play();
+  }
 }
 ```
 
@@ -288,28 +296,30 @@ p5.sound ライブラリーの p5.Amplitude クラスを使うと、再生して
 
 ### 音量を円の直径に反映
 
-例えば、音量を円の直径に反映させて円を描いてみましょう。setup() で p5.Amplitude を作成して、setInput() で解析の入力をサウンドファイルにします。draw() では、getLevel() で取得した音量を map() で円の直径に変換しています。
+例えば、音量を円の直径に反映させて円を描いてみましょう。setup() で p5.Amplitude を作成して、connect() でサウンドファイルを音量解析に接続します。draw() では、getLevel() で取得した音量を map() で円の直径に変換しています。
 
 - [音量を円の直径に反映](https://openprocessing.org/sketch/1402828)
 
 ```javascript
-let sound;
+let mySound;
 let amp;
 
 async function setup() {
   createCanvas(windowWidth, windowHeight);
-  //サウンドファイルの読み込みを待つ
-  sound = await loadSound('./beat.wav');
+  // サウンドを読み込み、ループ再生を設定する
+  mySound = await loadSound('./beat.wav');
+  mySound.loop(true);
   //新規に音量解析を作成
   amp = new p5.Amplitude();
-  //音量解析の入力をファイルからのサウンドに
-  amp.setInput(sound);
+  // サウンドを音量解析に接続する
+  mySound.connect(amp);
 }
 
 function draw() {
   background(0);
-  //サウンドが再生状態だったら
-  if (sound.isPlaying()) {
+  // 再生中は音量に応じた円を表示する
+  if (mySound.isPlaying()) {
+    //サウンドが再生状態だったら
     //音量の二乗平均平方根を求める
     let rms = amp.getLevel();
     //取得した音量を直径にして円を描画
@@ -320,9 +330,13 @@ function draw() {
   }
 }
 
-//マウスがクリックされたら再生開始
 function mousePressed() {
-  sound.play();
+  // クリックで再生と停止を切り替える
+  if (mySound.isPlaying()) {
+    mySound.stop();
+  } else {
+    mySound.play();
+  }
 }
 ```
 
