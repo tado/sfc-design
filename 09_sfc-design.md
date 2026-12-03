@@ -507,6 +507,14 @@ function draw() {
 
 ---
 
+## 周波数を視覚化 (FFT)
+
+- 周波数に反応する同心円 (特に内側の低音の輪が強く反応する)
+
+![height:420](https://raw.githubusercontent.com/tado/sfc-design/main/img/09_slide41.jpg)
+
+---
+
 <!-- _class: bigtxt -->
 
 # 本日の課題
