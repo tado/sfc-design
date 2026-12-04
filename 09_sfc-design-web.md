@@ -359,52 +359,75 @@ p5.Amplitude では、再生している音全体の大きさを1つの値とし
 
 FFT (高速フーリエ変換 : Fast Fourier Transform) は、音の波形を、どの高さ (周波数) の成分がどれくらい含まれているかに分解する計算方法です。音楽プレーヤーのスペクトラムアナライザーのような表示も、この仕組みを使っています。
 
-- new p5.FFT(64) : 周波数を64の帯域に分けて解析する。帯域の数は 16、32、64、128 のような2の累乗で指定する
+- new p5.FFT(2048) : 解析の細かさを指定する。512、1024、2048 のような2の累乗で指定し、大きいほど周波数を細かく分けて解析できる
 - analyze() : 各帯域の強さを 0 〜 1 の値の配列で返す。配列の最初 (spectrum[0]) がいちばん低い音、最後がいちばん高い音の帯域
 
 ### 周波数を同心円で表示する
 
-周波数ごとの強さを、低音を内側、高音を外側にした同心円の輪で表示してみましょう。setup() で p5.FFT を作成して、connect() でサウンドファイルを解析に接続します。mousePressed() は「クリックで再生」と同じです。
+周波数ごとの強さを、低音を内側、高音を外側にした同心円の輪で表示してみましょう。setup() で p5.FFT を作成して、connect() で再生中のサウンドを解析に入力します。mousePressed() では、サウンドの読み込みが終わる前にクリックしても何もしないように、mySound があるかを確認してから再生と停止を切り替えています。
 
 ```javascript
 let mySound;
 let fft;
+const bandCount = 96;
+const minFrequency = 35;
 
 async function setup() {
   createCanvas(windowWidth, windowHeight);
   // サウンドを読み込み、ループ再生を設定する
   mySound = await loadSound('./beat.wav');
   mySound.loop(true);
-  // 周波数を64の帯域に分けて解析する
-  fft = new p5.FFT(64);
+  // 高域の細かな変化も拾える解像度で解析する
+  fft = new p5.FFT(2048);
+  // 再生中の音声をFFT解析へ入力する
   mySound.connect(fft);
 }
 
 function draw() {
   background(0);
-  // 低音を内側、高音を外側に同心円で表示する
-  if (mySound.isPlaying()) {
+  if (mySound && fft) {
+    // FFTの解析結果から、描画に使う周波数範囲と円の最大サイズを決める
     let spectrum = fft.analyze();
+    let nyquist = getAudioContext().sampleRate / 2;
+    let upperFrequency = nyquist;
     let maxRadius = min(width, height) * 0.45;
 
     noFill();
-    for (let i = 0; i < spectrum.length; i++) {
-      // 低周波ほど広くなるように帯域の幅を決める
-      let innerRadius = maxRadius * sqrt(i / spectrum.length);
-      let outerRadius = maxRadius * sqrt((i + 1) / spectrum.length);
-      let position = i / (spectrum.length - 1);
-      // 各帯域の強さを円の明るさに反映する
-      let brightness = map(spectrum[i], 0, 0.1, 15, 255, true);
-      stroke(lerp(255, 31, position), lerp(40, 200, position), lerp(40, 255, position), brightness);
-      strokeWeight(outerRadius - innerRadius);
+    for (let i = 0; i < bandCount; i++) {
+      // 周波数を対数分割し、高域にも均等な描画スペースを割り当てる
+      let lowFrequency = minFrequency * pow(upperFrequency / minFrequency, i / bandCount);
+      let highFrequency = minFrequency * pow(upperFrequency / minFrequency, (i + 1) / bandCount);
+      // 周波数帯に対応するFFT配列の範囲を求め、帯域内で最も強い値を使う
+      let firstBin = min(floor(lowFrequency / nyquist * spectrum.length), spectrum.length - 1);
+      let lastBin = min(ceil(highFrequency / nyquist * spectrum.length), spectrum.length);
+      let energy = 0;
+      for (let bin = firstBin; bin < lastBin; bin++) {
+        energy = max(energy, spectrum[bin]);
+      }
+      // 各帯域を中心から外側へ並べ、音の強さを円の見た目に反映する
+      let innerRadius = maxRadius * i / bandCount;
+      let outerRadius = maxRadius * (i + 1) / bandCount;
+      let position = i / (bandCount - 1);
+      // FFT出力は0〜1の振幅値なので、高域を補正して表示強度に変換する
+      let level = sqrt(min(energy * (1 + 15 * position * position) / 0.1, 1));
+      let contrast = min(pow(level * 2, 1.6), 1);
+
+      // 周波数帯が高くなるほど赤系から青系へ色を変え、強さを透明度に反映する
+      stroke(min(lerp(255, 31, position) * 2, 255), min(lerp(40, 200, position) * 2, 255), min(lerp(40, 255, position) * 2, 255), map(contrast, 0, 1, 20, 255));
+      strokeWeight(max(1, min(2, (outerRadius - innerRadius) * 0.55)));
+      // 隣り合う帯域の中間半径に円を描き、同心円状のビジュアライザーにする
       circle(width / 2, height / 2, innerRadius + outerRadius);
     }
   }
 }
 
 async function mousePressed() {
+  // ブラウザーの音声再生制限を解除してから操作する
   await userStartAudio();
   // クリックで再生と停止を切り替える
+  if (!mySound) {
+    return;
+  }
   if (!mySound.isPlaying()) {
     mySound.play();
   } else {
@@ -413,14 +436,15 @@ async function mousePressed() {
 }
 ```
 
-draw() では、analyze() で取得した64個の値を、1つずつ輪にして描いています。
+draw() では、周波数を96の帯域 (bandCount) に分けて、中心から外側へ輪を1つずつ描いています。
 
-- 輪の幅 : sqrt() (平方根) を使って、どの輪も面積が同じになるように、内側の半径 (innerRadius) と外側の半径 (outerRadius) を決めています。そのため、内側の低音の輪ほど幅が広くなります
-- 輪の色 : position は帯域の番号を 0 〜 1 の値にしたものです。lerp() で、低音の赤から高音の水色へ少しずつ色を変えています
-- 輪の明るさ : 各帯域の強さを map() で線の不透明度 (15 〜 255) に変換しています。帯域の値は小さいことが多いので、p5.sound のリファレンスの例と同じように、0 〜 0.1 の範囲を変換しています。map() の最後の true は、変換した値を 15 〜 255 の範囲に収める指定です
-- 輪の描きかた : noFill() で塗りをなくし、strokeWeight() で線の太さを輪の幅にして、輪のまん中を通る円を描いています。circle() の直径 (innerRadius + outerRadius) は、内側と外側の半径の平均の2倍です
+- 帯域の分けかた : 35Hz (minFrequency) から、扱える周波数の上限 (サンプリングレートの半分。ナイキスト周波数 nyquist) までを、pow() を使って対数で96に分けています。対数で分けると、低音から高音まで、人が感じる音の高さに近い間隔で分けられます。どの帯域にも同じ幅の輪 (innerRadius 〜 outerRadius) を割り当てるので、高音の輪も細くなりすぎません
+- 帯域の強さ : analyze() の結果 (spectrum) の配列のうち、その帯域の周波数にあたる範囲 (firstBin 〜 lastBin) を求め、その中でいちばん大きい値を帯域の強さ (energy) にしています
+- 輪の明るさ : 高音ほど値が小さくなりやすいので、外側の帯域ほど値を大きく補正してから、線の不透明度 (20 〜 255) に変換しています
+- 輪の色 : position は帯域の番号を 0 〜 1 の値にしたものです。lerp() で、低音の赤から高音の青へ少しずつ色を変えています
+- 輪の描きかた : noFill() で塗りをなくし、内側と外側の半径のまん中を通る円を circle() で描いています。circle() の直径 (innerRadius + outerRadius) は、内側と外側の半径の平均の2倍です
 
-音に合わせて、輪が明るくなったり暗くなったりします。このサウンドでは、特に内側の低音の輪が強く反応します。
+音に合わせて、低音から高音まで、帯域ごとの輪が明るくなったり暗くなったりします。
 
 ![周波数に反応する同心円](https://raw.githubusercontent.com/tado/sfc-design/main/img/09_slide41.jpg)
 
