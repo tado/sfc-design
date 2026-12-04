@@ -211,7 +211,7 @@ async function setup() {
 
 ## サウンドファイルの追加と再生
 
-- クリックで再生 - draw(), mousePressed()
+- クリックで再生 - draw()
 
 ```javascript
 function draw() {
@@ -222,7 +222,15 @@ function draw() {
     background(0, 0, 255);
   }
 }
+```
 
+---
+
+## サウンドファイルの追加と再生
+
+- クリックで再生 - mousePressed()
+
+```javascript
 async function mousePressed() {
   await userStartAudio();
   // クリックで再生と停止を切り替える
