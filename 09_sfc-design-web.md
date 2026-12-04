@@ -4,10 +4,10 @@ date: 2026-11-30T16:03:00+09:00
 url: "/sfc-design26/09_sfc-design-web.html"
 categories: ["sfc-design26"]
 summary: "今回は、p5.js で音を扱ってみます。p5.js で音を扱うためのライブラリー「p5.sound」を使用して、サウンドファイルの再生から、音量のビジュアライズまでを順番に試していきます。 まず始めに、最終課題について紹介します。最終課題では、これまで扱ったプログラミング技術を総動員して、オリジナルの Patatap (のようなもの) を作ります。そのためには、p5.js でサ…"
-image: "https://i0.wp.com/raw.githubusercontent.com/tado/sfc-design/main/img/09_slide31.jpg"
+image: "https://i0.wp.com/raw.githubusercontent.com/tado/sfc-design/main/img/09_slide41.jpg"
 ---
 
-![音の大きさに反応する円](https://i0.wp.com/raw.githubusercontent.com/tado/sfc-design/main/img/09_slide31.jpg?ssl=1)
+![周波数に反応する同心円](https://i0.wp.com/raw.githubusercontent.com/tado/sfc-design/main/img/09_slide41.jpg?ssl=1)
 
 今回は、p5.js で音を扱ってみます。p5.js で音を扱うためのライブラリー「p5.sound」を使用して、サウンドファイルの再生から、音量のビジュアライズまでを順番に試していきます。
 
