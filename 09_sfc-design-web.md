@@ -366,6 +366,8 @@ FFT (高速フーリエ変換 : Fast Fourier Transform) は、音の波形を、
 
 周波数ごとの強さを、低音を内側、高音を外側にした同心円の輪で表示してみましょう。setup() で p5.FFT を作成して、connect() で再生中のサウンドを解析に入力します。mousePressed() では、サウンドの読み込みが終わる前にクリックしても何もしないように、mySound があるかを確認してから再生と停止を切り替えています。
 
+- [周波数を同心円で表示](https://openprocessing.org/@tadokoro/3077399)
+
 ```javascript
 let mySound;
 let fft;
