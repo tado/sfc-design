@@ -21,17 +21,6 @@ image: "https://i0.wp.com/raw.githubusercontent.com/tado/sfc-design/main/img/10_
 
 これまで学んだプログラミング技術を総動員して、[Patatap](https://www.patatap.com/) のように、キーボードからのタイピングで音と映像が同期する作品を制作してください! 今回のサンプルをテンプレートとして使って構いません。音を入れ替えたり、アニメーションを作りかえたり、キーを増やしたりして、自分だけの Patatap にしてください。
 
-<!-- 最終課題のタグ (仮に sfc26final) を確認し、提出期限を追加 -->
-提出方法は以下の通りです。
-
-- 完成した作品には、(かっこいい) タイトルをつける
-- 完成した作品はOpenProcessingに投稿してURLを提出
-- 必ず TAGS: [sfc26final](https://openprocessing.org/browse?q=sfc26final&time=anytime&type=tags&offset=0) を入れてください
-- 提出期限 (未定)
-
-<!-- 提出フォームのURLを追加 -->
-[最終課題提出フォーム](URL)
-
 ## スライド資料
 
 <!-- スライド資料へのリンクを追加 -->
@@ -617,14 +606,3 @@ class Anim_h {
 テーマ: 「Patatapを作る」
 
 これまで学んだプログラミング技術を総動員して、[Patatap](https://www.patatap.com/) のように、キーボードからのタイピングで音と映像が同期する作品を制作してください! 今回のサンプルをテンプレートとして使って構いません。音を入れ替えたり、アニメーションを作りかえたり、キーを増やしたりして、自分だけの Patatap にしてください。
-
-<!-- 最終課題のタグ (仮に sfc26final) を確認し、提出期限を追加 -->
-提出方法は以下の通りです。
-
-- 完成した作品には、(かっこいい) タイトルをつける
-- 完成した作品はOpenProcessingに投稿してURLを提出
-- 必ず TAGS: [sfc26final](https://openprocessing.org/browse?q=sfc26final&time=anytime&type=tags&offset=0) を入れてください
-- 提出期限 (未定)
-
-<!-- 提出フォームのURLを追加 -->
-[最終課題提出フォーム](URL)
