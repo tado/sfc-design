@@ -24,7 +24,7 @@ image: "https://i0.wp.com/raw.githubusercontent.com/tado/sfc-design/main/img/10_
 ## スライド資料
 
 <!-- スライド資料へのリンクを追加 -->
-[スライド資料: 最終課題へ向けて! - Patatapを作る!](URL)
+[スライド資料: 最終課題へ向けて! - Patatapを作る!](https://drive.google.com/file/d/1CR3_2p7Je3eLqf1tVpD5JlmyPI4J68yP/view?usp=sharing)
 
 ## 今日の内容
 
