@@ -74,7 +74,7 @@ OpenProcessing で制作する場合は、前回と同じように、スケッ�
 - OpenProcessingで制作する場合 : 下記のスケッチをForkして使用
   - [サウンド再生テンプレート](https://openprocessing.org/sketch/932615)
 - VS Codeで制作する場合 : 下記のファイル一式をダウンロード
-  - [テンプレート一式](https://drive.google.com/file/d/1StUE-ssBaCG-SaQCeSrdw5sc8sl_RCwd/view?usp=sharing)
+  - [テンプレート一式](https://drive.google.com/file/d/1ceqksVtkJq0ugEsfgvjfy_3_GJ2Fl68N/view?usp=sharing)
 - サウンドファイルのみダウンロード
   - [サウンドファイル](https://x.gd/dfgRV)
 
