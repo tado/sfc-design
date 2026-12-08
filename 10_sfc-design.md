@@ -81,7 +81,7 @@ section p:has(> img) {
 - OpenProcessingで制作する場合: 下記のスケッチをForkして使用
   - [https://openprocessing.org/sketch/932615](https://openprocessing.org/sketch/932615)
 - VS Codeで制作する場合: 下記のファイル一式をダウンロード
-  - [https://x.gd/wvrD3](https://x.gd/wvrD3)
+  - [テンプレート一式 (SoundTemplate.zip)](https://drive.google.com/file/d/1StUE-ssBaCG-SaQCeSrdw5sc8sl_RCwd/view?usp=sharing)
 - サウンドファイルのみダウンロード
   - [https://x.gd/dfgRV](https://x.gd/dfgRV)
 
