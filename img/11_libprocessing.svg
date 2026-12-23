@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 670" width="1300" height="670" font-family="'Hiragino Sans', 'Hiragino Kaku Gothic ProN', sans-serif">
+  <rect width="1300" height="670" fill="#fff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+  <rect x="30" y="30" width="280" height="110" rx="14" fill="#2277cc"/>
+  <text x="170" y="70" font-size="28" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">Processing 5.0</text>
+  <text x="170" y="104" font-size="19" fill="#fff" text-anchor="middle" dominant-baseline="central">Java</text>
+  <line x1="170" y1="145" x2="170" y2="202" stroke="#444" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="350" y="30" width="280" height="110" rx="14" fill="#2277cc"/>
+  <text x="490" y="70" font-size="28" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">processing-py</text>
+  <text x="490" y="104" font-size="19" fill="#fff" text-anchor="middle" dominant-baseline="central">Python</text>
+  <line x1="490" y1="145" x2="490" y2="202" stroke="#444" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="670" y="30" width="280" height="110" rx="14" fill="#2277cc"/>
+  <text x="810" y="70" font-size="28" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">WebAssembly</text>
+  <text x="810" y="104" font-size="19" fill="#fff" text-anchor="middle" dominant-baseline="central">JavaScript / Web</text>
+  <line x1="810" y1="145" x2="810" y2="202" stroke="#444" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="990" y="30" width="280" height="110" rx="14" fill="#53585f"/>
+  <text x="1130" y="70" font-size="28" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">Rust</text>
+  <text x="1130" y="104" font-size="19" fill="#fff" text-anchor="middle" dominant-baseline="central">Rustから直接利用</text>
+  <line x1="1130" y1="145" x2="1130" y2="202" stroke="#444" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="30" y="210" width="1240" height="110" rx="14" fill="#5501a4"/>
+  <text x="650" y="250" font-size="34" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">libprocessing</text>
+  <text x="650" y="284" font-size="19" fill="#fff" text-anchor="middle" dominant-baseline="central">ProcessingのAPIを実装した共通のコア (Rust)</text>
+  <line x1="650" y1="325" x2="650" y2="372" stroke="#444" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="30" y="380" width="1240" height="100" rx="14" fill="#53585f"/>
+  <text x="650" y="415" font-size="28" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">Bevy / wgpu</text>
+  <text x="650" y="449" font-size="19" fill="#fff" text-anchor="middle" dominant-baseline="central">ゲームエンジン / WebGPUの実装</text>
+  <line x1="650" y1="485" x2="650" y2="532" stroke="#444" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="30" y="540" width="1240" height="100" rx="14" fill="#222222"/>
+  <text x="650" y="575" font-size="28" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">GPU</text>
+  <text x="650" y="609" font-size="19" fill="#fff" text-anchor="middle" dominant-baseline="central">Metal、Vulkan、ブラウザーのWebGPUなど</text>
+</svg>

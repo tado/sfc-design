@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 625" width="1380" height="625" font-family="'Hiragino Sans', 'Hiragino Kaku Gothic ProN', sans-serif">
+  <rect width="1380" height="625" fill="#fff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+  <line x1="245" y1="300" x2="292" y2="300" stroke="#444" stroke-width="4" marker-end="url(#a)"/>
+  <line x1="515" y1="300" x2="1102" y2="300" stroke="#444" stroke-width="4" marker-end="url(#a)"/>
+  <line x1="415" y1="240" x2="520" y2="158" stroke="#444" stroke-width="4" stroke-dasharray="10 8" marker-end="url(#a)"/>
+  <line x1="490" y1="240" x2="800" y2="158" stroke="#444" stroke-width="4" stroke-dasharray="10 8" marker-end="url(#a)"/>
+  <line x1="415" y1="360" x2="500" y2="442" stroke="#444" stroke-width="4" marker-end="url(#a)"/>
+  <line x1="490" y1="360" x2="770" y2="442" stroke="#444" stroke-width="4" marker-end="url(#a)"/>
+  <line x1="935" y1="505" x2="982" y2="505" stroke="#444" stroke-width="4" stroke-dasharray="10 8" marker-end="url(#a)"/>
+  <rect x="30" y="245" width="210" height="110" rx="14" fill="#53585f"/>
+  <text x="135" y="285" font-size="28" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">DBN</text>
+  <text x="135" y="319" font-size="19" fill="#fff" text-anchor="middle" dominant-baseline="central">1999 / 教育用の言語</text>
+  <rect x="300" y="245" width="210" height="110" rx="14" fill="#2277cc"/>
+  <text x="405" y="285" font-size="28" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">Processing</text>
+  <text x="405" y="319" font-size="19" fill="#fff" text-anchor="middle" dominant-baseline="central">2001 / Java</text>
+  <rect x="415" y="40" width="290" height="110" rx="14" fill="#53585f"/>
+  <text x="560" y="80" font-size="27" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">openFrameworks</text>
+  <text x="560" y="114" font-size="19" fill="#fff" text-anchor="middle" dominant-baseline="central">2005 / C++</text>
+  <rect x="780" y="40" width="210" height="110" rx="14" fill="#53585f"/>
+  <text x="885" y="80" font-size="28" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">Cinder</text>
+  <text x="885" y="114" font-size="19" fill="#fff" text-anchor="middle" dominant-baseline="central">2010 / C++</text>
+  <rect x="430" y="450" width="210" height="110" rx="14" fill="#53585f"/>
+  <text x="535" y="490" font-size="28" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">Arduino</text>
+  <text x="535" y="524" font-size="19" fill="#fff" text-anchor="middle" dominant-baseline="central">2005 / 電子工作</text>
+  <rect x="720" y="450" width="210" height="110" rx="14" fill="#53585f"/>
+  <text x="825" y="490" font-size="24" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">Processing.js</text>
+  <text x="825" y="524" font-size="19" fill="#fff" text-anchor="middle" dominant-baseline="central">2008 / JavaScript</text>
+  <rect x="990" y="450" width="210" height="110" rx="14" fill="#2277cc"/>
+  <text x="1095" y="490" font-size="28" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">p5.js</text>
+  <text x="1095" y="524" font-size="19" fill="#fff" text-anchor="middle" dominant-baseline="central">2013 / JavaScript</text>
+  <rect x="1110" y="245" width="240" height="110" rx="14" fill="#5501a4"/>
+  <text x="1230" y="285" font-size="28" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="bold">libprocessing</text>
+  <text x="1230" y="319" font-size="19" fill="#fff" text-anchor="middle" dominant-baseline="central">2025 / Rust</text>
+  <text x="810" y="272" font-size="19" fill="#444" text-anchor="middle" dominant-baseline="central">Processing 1.0 (2008) → 2 (2013) → 3 (2015) → 4 (2022)</text>
+  <text x="30" y="595" font-size="20" fill="#444" text-anchor="start" dominant-baseline="central">実線 : 直接つながる発展　　点線 : 考え方やAPIの影響</text>
+</svg>
