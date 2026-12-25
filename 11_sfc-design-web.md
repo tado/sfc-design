@@ -15,11 +15,13 @@ image: "https://i0.wp.com/raw.githubusercontent.com/tado/sfc-design/main/img/11_
 
 ## 本日の課題
 
-テーマ: 「processing-pyでスケッチを作成する」
+テーマ: 「p5.jsとprocessing-pyを比較して考察」
 
-今回紹介したprocessing-pyを使って、自由にスケッチを作成してください。作成したスケッチは、以下の方法で提出してください。
+今回紹介したprocessing-pyとp5.jsを比較して考察してください。あなたは、現在のp5.jsと、次期バージョンとして開発が進んでいるprocessing-pyのどちらがより適していると考えますか? それぞれの利点や欠点についても考察してください。
 
-- 課題提出フォームに作成したスケッチのソースコードを貼り付け
+提出方法は以下の通りです。
+
+- 課題提出フォームに考察した内容を記入
 - 提出期限1/7/2027
 
 [課題提出フォーム](https://docs.google.com/forms/d/e/1FAIpQLSfnsbXv94FjMEXf1cJSZHdfCbKwiAzrCSO-XisqHuNexApYEA/viewform?usp=publish-editor)
@@ -676,11 +678,13 @@ processing-py
 
 ## 本日の課題
 
-テーマ: 「processing-pyでスケッチを作成する」
+テーマ: 「p5.jsとprocessing-pyを比較して考察」
 
-今回紹介したprocessing-pyを使って、自由にスケッチを作成してください。作成したスケッチは、以下の方法で提出してください。
+今回紹介したprocessing-pyとp5.jsを比較して考察してください。あなたは、現在のp5.jsと、次期バージョンとして開発が進んでいるprocessing-pyのどちらがより適していると考えますか? それぞれの利点や欠点についても考察してください。
 
-- 課題提出フォームに作成したスケッチのソースコードを貼り付け
+提出方法は以下の通りです。
+
+- 課題提出フォームに考察した内容を記入
 - 提出期限1/7/2027
 
 [課題提出フォーム](https://docs.google.com/forms/d/e/1FAIpQLSfnsbXv94FjMEXf1cJSZHdfCbKwiAzrCSO-XisqHuNexApYEA/viewform?usp=publish-editor)

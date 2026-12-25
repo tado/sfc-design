@@ -956,10 +956,12 @@ run()
 
 ## 本日の課題
 
-- テーマ: 「processing-pyでスケッチを作成する」
-- 今回紹介したprocessing-pyを使って、自由にスケッチを作成してください
-- 作成したスケッチは、以下の方法で提出してください
-  - 課題提出フォームに、作成したスケッチのソースコードを貼り付け
+- テーマ: 「p5.jsとprocessing-pyを比較して考察」
+- 今回紹介したprocessing-pyとp5.jsを比較して考察してください
+  - 現在のp5.jsと、次期バージョンとして開発が進んでいるprocessing-pyのどちらがより適しているか
+  - それぞれの利点や欠点
+- 考察した内容は、以下の方法で提出してください
+  - 課題提出フォームに、考察した内容を記入
   - [課題提出フォーム](https://docs.google.com/forms/d/e/1FAIpQLSfnsbXv94FjMEXf1cJSZHdfCbKwiAzrCSO-XisqHuNexApYEA/viewform?usp=publish-editor)
   - 提出期限: 2027年1月7日 (木)
 
