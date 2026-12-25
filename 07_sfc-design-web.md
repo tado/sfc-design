@@ -29,10 +29,10 @@ image: "https://i0.wp.com/raw.githubusercontent.com/tado/sfc-design/main/img/07_
 - 完成した作品はOpenProcessingに投稿してURLを提出
 - 必ず TAGS: [sfc261113](https://openprocessing.org/browse?q=sfc261113&time=anytime&type=tags&offset=0) を入れてください
 - 前回の[提出作品](https://openprocessing.org/browse?q=sfc261106&time=anytime&type=tags&offset=0)で良いと思った作品を1つ選んでください
-- 提出期限 11/19/2026
+- 提出期限 11/26/2026 ※次週三田祭休みのため
 
 <!-- 提出フォームのURLを追加 -->
-[課題提出フォーム](URL)
+[課題提出フォーム](https://docs.google.com/forms/d/e/1FAIpQLSd7S3oxy716qMf3vmFjWq7mkEH0waewVQAipPgydcwjgz8JhQ/viewform?usp=publish-editor)
 
 ## スライド資料
 
@@ -439,7 +439,7 @@ Casey Reas の “Process” シリーズは、以下のような形 (Forms) と
 - 完成した作品はOpenProcessingに投稿してURLを提出
 - 必ず TAGS: [sfc261113](https://openprocessing.org/browse?q=sfc261113&time=anytime&type=tags&offset=0) を入れてください
 - 前回の[提出作品](https://openprocessing.org/browse?q=sfc261106&time=anytime&type=tags&offset=0)で良いと思った作品を1つ選んでください
-- 提出期限 11/19/2026
+- 提出期限 11/26/2026 ※次週三田祭休みのため
 
 <!-- 提出フォームのURLを追加 -->
-[課題提出フォーム](URL)
+[課題提出フォーム](https://docs.google.com/forms/d/e/1FAIpQLSd7S3oxy716qMf3vmFjWq7mkEH0waewVQAipPgydcwjgz8JhQ/viewform?usp=publish-editor)
