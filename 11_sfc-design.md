@@ -950,6 +950,23 @@ run()
 
 <!-- _class: bigtxt -->
 
+# 本日の課題
+
+---
+
+## 本日の課題
+
+- テーマ: 「processing-pyでスケッチを作成する」
+- 今回紹介したprocessing-pyを使って、自由にスケッチを作成してください
+- 作成したスケッチは、以下の方法で提出してください
+  - 課題提出フォームに、作成したスケッチのソースコードを貼り付け
+  - [課題提出フォーム](https://docs.google.com/forms/d/e/1FAIpQLSfnsbXv94FjMEXf1cJSZHdfCbKwiAzrCSO-XisqHuNexApYEA/viewform?usp=publish-editor)
+  - 提出期限: 2027年1月7日 (木)
+
+---
+
+<!-- _class: bigtxt -->
+
 # 最終課題
 
 ---

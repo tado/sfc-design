@@ -13,6 +13,17 @@ image: "https://i0.wp.com/raw.githubusercontent.com/tado/sfc-design/main/img/11_
 
 次に、現在Processing Foundationが開発を進めている、新しい共通コア「libprocessing」を紹介します。後半では、libprocessingをPythonから使える「processing-py」を導入して、前回p5.jsで作ったPatatapをPythonに変換してみます。
 
+## 本日の課題
+
+テーマ: 「processing-pyでスケッチを作成する」
+
+今回紹介したprocessing-pyを使って、自由にスケッチを作成してください。作成したスケッチは、以下の方法で提出してください。
+
+- 課題提出フォームに作成したスケッチのソースコードを貼り付け
+- 提出期限1/7/2027
+
+[課題提出フォーム](https://docs.google.com/forms/d/e/1FAIpQLSfnsbXv94FjMEXf1cJSZHdfCbKwiAzrCSO-XisqHuNexApYEA/viewform?usp=publish-editor)
+
 ## スライド資料
 
 [スライド資料: Processingの歴史と未来 - processing-pyでPatatapを作る](https://github.com/tado/sfc-design/blob/main/11_sfc-design.pdf)
@@ -662,6 +673,17 @@ processing-py
 - [processing-py Project Generator](https://marketplace.visualstudio.com/items?itemName=tadokoro.processing-py-project-generator)
 - [uv](https://docs.astral.sh/uv/)
 - [pygame-ce](https://pyga.me/)
+
+## 本日の課題
+
+テーマ: 「processing-pyでスケッチを作成する」
+
+今回紹介したprocessing-pyを使って、自由にスケッチを作成してください。作成したスケッチは、以下の方法で提出してください。
+
+- 課題提出フォームに作成したスケッチのソースコードを貼り付け
+- 提出期限1/7/2027
+
+[課題提出フォーム](https://docs.google.com/forms/d/e/1FAIpQLSfnsbXv94FjMEXf1cJSZHdfCbKwiAzrCSO-XisqHuNexApYEA/viewform?usp=publish-editor)
 
 ## 最終課題
 
